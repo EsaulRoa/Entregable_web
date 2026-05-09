@@ -1,0 +1,349 @@
+:root {
+  --primary: #0077b6;
+  --secondary: #00b4d8;
+  --accent: #90e0ef;
+  --background: #f0f9ff;
+  --light: #caf0f8;
+  --text: #023e8a;
+  --sidebar-width: 260px;
+  --sidebar-collapsed-width: 80px;
+  --header-height: 70px;
+
+  --success: #27ae60;
+  --warning: #f39c12;
+  --danger: #e74c3c;
+  --info: #3498db;
+}
+
+body {
+  margin: 0;
+  background-color: var(--background);
+  color: var(--text);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.layout-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* SIDEBAR STYLES */
+.sidebar {
+  width: var(--sidebar-width);
+  background: linear-gradient(180deg, #023e8a 0%, #0077b6 100%);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  height: 100vh;
+  z-index: 100;
+  box-shadow: 4px 0 15px rgba(0, 0, 0, 0.1);
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Collapsed State */
+.layout-container.collapsed .sidebar {
+  width: var(--sidebar-collapsed-width);
+}
+
+.layout-container.collapsed .main-wrapper {
+  margin-left: var(--sidebar-collapsed-width);
+}
+
+.layout-container.collapsed .brand-text,
+.layout-container.collapsed .nav-label,
+.layout-container.collapsed .user-info,
+.layout-container.collapsed .logout-text {
+  display: none;
+}
+
+.layout-container.collapsed .sidebar-brand {
+  justify-content: center;
+  padding: 1.5rem 0.5rem;
+}
+
+.layout-container.collapsed .nav-item {
+  justify-content: center;
+  padding: 0;
+  width: 45px;
+  height: 45px;
+  margin: 0.5rem auto;
+  border-radius: 10px;
+}
+
+.layout-container.collapsed .nav-item:hover {
+  transform: scale(1.05);
+  /* Usar scale en lugar de translateX para no sobresalir */
+}
+
+.layout-container.collapsed .nav-item .icon {
+  margin: 0;
+  width: var(--sidebar-collapsed-width);
+  gap: 0;
+}
+
+.layout-container.collapsed .nav-item .icon {
+  margin: 0 auto;
+  width: 20px;
+  height: 20px;
+  color: white;
+}
+
+.layout-container.collapsed .nav-item .icon {
+  margin: 0;
+  min-width: 20px;
+  width: 20px;
+  height: 20px;
+  color: white;
+}
+
+.layout-container.collapsed .user-profile {
+  justify-content: center;
+  margin-bottom: 0;
+}
+
+.layout-container.collapsed .sidebar-footer {
+  padding: 1.2rem 0.5rem;
+}
+
+.layout-container.collapsed .logout-btn {
+  padding: 0.85rem;
+  border-radius: 12px;
+}
+
+/* Toggle Button */
+.toggle-btn {
+  position: absolute;
+  top: 15px;
+  right: -12px;
+  width: 24px;
+  height: 24px;
+  background: white;
+  border: none;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary);
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  z-index: 110;
+  transition: all 0.3s ease;
+}
+
+.layout-container.collapsed .toggle-btn {
+  right: calc(50% - 12px);
+  top: 80px;
+  transform: rotate(180deg);
+}
+
+.toggle-btn:hover {
+  background: var(--light);
+}
+
+.sidebar-brand {
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(0, 0, 0, 0.1);
+  min-height: 80px;
+  overflow: hidden;
+}
+
+.logo-img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  background: white;
+  padding: 4px;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.brand-text h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.brand-text p {
+  margin: 0;
+  font-size: 0.7rem;
+  opacity: 0.7;
+  text-transform: uppercase;
+}
+
+.sidebar-nav {
+  flex: 1;
+  padding: 1.5rem 0.8rem;
+}
+
+
+.nav-item .icon {
+  color: rgba(255, 255, 255, 0.7); /* Blanco con opacidad para mejor lectura sobre azul */
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.nav-item:hover .icon {
+  color: white;
+  transform: scale(1.1);
+}
+
+.nav-item.active {
+  background: white;
+  color: var(--primary);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.nav-item.active .icon {
+  color: var(--primary); /* El icono toma el color azul de la marca cuando está activo */
+}
+
+/* Ajustes específicos para el modo colapsado para asegurar visibilidad */
+.layout-container.collapsed .nav-item.active {
+  background: white;
+}
+
+.layout-container.collapsed .nav-item.active .icon {
+  color: var(--primary);
+}
+
+.layout-container.collapsed .nav-item:not(.active) .icon {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+
+
+
+
+
+
+.sidebar-footer {
+  padding: 1.2rem;
+  background: rgba(0, 0, 0, 0.15);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 1rem;
+}
+
+.avatar {
+  width: 35px;
+  height: 35px;
+  background: var(--accent);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.logout-btn {
+  width: 100%;
+  background: rgba(231, 76, 60, 0.15);
+  color: #ff9999;
+  border: 1px solid rgba(231, 76, 60, 0.2);
+  padding: 0.6rem;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.2s;
+}
+
+.logout-btn:hover {
+  background: var(--danger);
+  color: white;
+}
+
+/* MAIN CONTENT */
+.main-wrapper {
+  flex: 1;
+  margin-left: var(--sidebar-width);
+  transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+}
+
+.top-header {
+  height: var(--header-height);
+  background: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 2rem;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  position: sticky;
+  top: 0;
+  z-index: 90;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+  font-size: 0.9rem;
+  background: var(--light);
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+}
+
+.calendar-icon {
+  color: var(--primary);
+}
+
+.date {
+  font-weight: 500;
+}
+
+.header-title-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-icon {
+  color: #333;
+}
+
+.header-title {
+  margin: 0;
+  color: #1a1a1a; /* Texto negro/oscuro profesional */
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.main-content {
+  padding: 2rem;
+  flex: 1;
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    width: 70px;
+  }
+
+  .sidebar-brand h3,
+  .nav-item .nav-label,
+  .user-info,
+  .logout-text {
+    display: none;
+  }
+
+  .main-wrapper {
+    margin-left: 70px;
+  }
+}
